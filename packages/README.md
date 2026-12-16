@@ -11,7 +11,7 @@ annotations and redaction, app / platform / version, device details, recent even
 | Platform | Folder | Current | Changelog |
 |---|---|---|---|
 | Android (Kotlin, minSdk 26) | [`android/`](android/) | 0.3.0 | [CHANGELOG](android/CHANGELOG.md) |
-| iOS (Swift, iOS 15+) | [`ios/`](ios/) | 0.3.0 | [CHANGELOG](ios/CHANGELOG.md) |
+| iOS (Swift, iOS 15+) | [`ios/`](ios/) | 0.3.1 | [CHANGELOG](ios/CHANGELOG.md) |
 | React Native (0.80+, New Architecture) | [`react-native/`](react-native/) | 0.3.0 | [CHANGELOG](react-native/CHANGELOG.md) |
 
 All `start` options, how the reporter opens (shake / own button) and who gets it: [CONFIGURATION.md](CONFIGURATION.md).

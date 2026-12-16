@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.3.1] — 2026-12-16
+
+XCFramework zip sha256 `117a04b922095c30e12b60e37be7d1f41c03402eda7b1c6d925d06d5ae3122e5`. Built on Xcode 27.2; 27 unit tests pass on the iOS simulator.
+
+### Fixed
+- Shaking the device or calling `show()` froze the app when the current screen was inside a `UINavigationController`.
+
 ## [0.3.0] — 2026-12-08
 
 XCFramework zip sha256 `2f11a20aadb0cfaf0cee6634faad4dab786ab91ffb12038a9f9c7807ba67e9f3`. Built on Xcode 27.2; 25 unit tests pass on the iOS simulator.

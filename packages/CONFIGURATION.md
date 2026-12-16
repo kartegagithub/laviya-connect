@@ -1,7 +1,7 @@
 # Laviya Bug Reporter — Configuration
 
 Every setting of the SDK that can be turned on or off, how the reporter opens and who gets it. SDK version **0.3.0**
-(Android, iOS, React Native). For installation see the platform READMEs: [android](android/), [ios](ios/),
+(Android, React Native) and **0.3.1** (iOS). For installation see the platform READMEs: [android](android/), [ios](ios/),
 [react-native](react-native/).
 
 ## 1. Start options

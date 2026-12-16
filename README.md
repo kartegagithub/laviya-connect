@@ -75,7 +75,7 @@ device and app details, recent events, errors, failed requests and logs.
 | Platform | Current | Package |
 |---|---|---|
 | Android (Kotlin, minSdk 26) | 0.3.0 | [`packages/android/`](packages/android/) |
-| iOS (Swift, iOS 15+) | 0.3.0 | [`packages/ios/`](packages/ios/) |
+| iOS (Swift, iOS 15+) | 0.3.1 | [`packages/ios/`](packages/ios/) |
 | React Native (0.80+, New Architecture) | 0.3.0 | [`packages/react-native/`](packages/react-native/) |
 
 Compatibility and release notes: [packages/README.md](packages/README.md).

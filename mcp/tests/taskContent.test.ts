@@ -13,6 +13,8 @@ import {
   updateTaskDescriptionPayloadSchema,
   updateTaskTitle,
   updateTaskTitlePayloadSchema,
+  updateTaskStatus,
+  updateTaskStatusPayloadSchema,
   addTaskEffort,
   addTaskEffortPayloadSchema,
   listTaskEfforts,
@@ -171,6 +173,25 @@ test("updates the task title with the trimmed text and keeps Turkish characters"
   assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5, title: "   " }).success, false);
   assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5, title: "a".repeat(256) }).success, false);
   assert.equal(updateTaskTitlePayloadSchema.safeParse({ taskID: 5 }).success, false);
+});
+
+test("updates the task status by name and passes the rejection reason and note", async () => {
+  const { requests, restore } = installFetch(() => jsonResponse({ HasFailed: false, Data: { taskID: 5, changed: true } }));
+  try {
+    const result = await updateTaskStatus(createClient(), createLogger("error"), updateTaskStatusPayloadSchema.parse({
+      taskID: 5, status: " Rejected ", rejectionReason: "Does not work", rejectionNote: " Login fails "
+    }));
+    assert.equal(requests[0]?.url.pathname, "/api/ai/UpdateTaskStatus");
+    assert.deepEqual(requests[0]?.body, { taskID: 5, status: "Rejected", rejectionReason: "Does not work", rejectionNote: "Login fails" });
+    assert.deepEqual(result, { taskID: 5, changed: true });
+  } finally {
+    restore();
+  }
+
+  assert.equal(updateTaskStatusPayloadSchema.safeParse({ taskID: 5, status: "Done" }).success, true);
+  assert.equal(updateTaskStatusPayloadSchema.safeParse({ taskID: 5, status: "  " }).success, false);
+  assert.equal(updateTaskStatusPayloadSchema.safeParse({ taskID: 5 }).success, false);
+  assert.equal(updateTaskStatusPayloadSchema.safeParse({ taskID: 5, status: "Done", methodologyStatusID: 3 }).success, false);
 });
 
 test("lists, corrects and removes a task effort entry", async () => {

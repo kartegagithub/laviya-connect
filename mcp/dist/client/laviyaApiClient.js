@@ -200,6 +200,15 @@ export class LaviyaApiClient {
             body: payload
         });
     }
+    async updateTaskStatus(payload) {
+        // Moving to the status the task already has changes nothing, so a retry is safe.
+        return this.request({
+            method: "POST",
+            retryMode: "idempotent",
+            path: "/api/ai/UpdateTaskStatus",
+            body: payload
+        });
+    }
     async addTaskEffort(payload) {
         // Not retried: every successful call adds an effort entry, so a retry after a timeout could record it twice.
         return this.request({

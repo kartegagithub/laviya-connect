@@ -45,6 +45,13 @@ export const updateTaskTitlePayloadSchema = z.object({
   title: z.string().trim().min(1).max(MAX_TASK_TITLE_LENGTH).describe("New title, plain text; trimmed, at most 255 characters.")
 }).strict();
 
+export const updateTaskStatusPayloadSchema = z.object({
+  taskID: z.number().int().positive(),
+  status: z.string().trim().min(1).max(255).describe("Status name of the task's project, case and spaces ignored (e.g. \"Done\", \"Rejected\", \"Test - Verify\")."),
+  rejectionReason: z.string().trim().min(1).max(255).optional().describe("Only for a rejected status: name of one of the rejection reasons."),
+  rejectionNote: z.string().trim().min(1).optional().describe("Only for a rejected status: what failed, in plain text.")
+}).strict();
+
 export const MAX_TASK_EFFORT_MINUTES = 1440;
 
 export const addTaskEffortPayloadSchema = z.object({
@@ -80,6 +87,7 @@ export const assignTaskPayloadSchema = z.object({
 export type UploadTaskFilePayload = z.infer<typeof uploadTaskFilePayloadSchema>;
 export type UpdateTaskDescriptionPayload = z.infer<typeof updateTaskDescriptionPayloadSchema>;
 export type UpdateTaskTitlePayload = z.infer<typeof updateTaskTitlePayloadSchema>;
+export type UpdateTaskStatusPayload = z.infer<typeof updateTaskStatusPayloadSchema>;
 export type AddTaskEffortPayload = z.infer<typeof addTaskEffortPayloadSchema>;
 export type ListTaskEffortsPayload = z.infer<typeof listTaskEffortsPayloadSchema>;
 export type UpdateTaskEffortPayload = z.infer<typeof updateTaskEffortPayloadSchema>;
@@ -177,6 +185,20 @@ export async function updateTaskTitle(
 ): Promise<unknown> {
   logger.info("Updating task title", { taskID: payload.taskID });
   return readData(await client.updateTaskTitle({ taskID: payload.taskID, title: payload.title }));
+}
+
+export async function updateTaskStatus(
+  client: LaviyaApiClient,
+  logger: Logger,
+  payload: UpdateTaskStatusPayload
+): Promise<unknown> {
+  logger.info("Updating task status", { taskID: payload.taskID, status: payload.status });
+  return readData(await client.updateTaskStatus({
+    taskID: payload.taskID,
+    status: payload.status,
+    rejectionReason: payload.rejectionReason,
+    rejectionNote: payload.rejectionNote
+  }));
 }
 
 export async function addTaskEffort(

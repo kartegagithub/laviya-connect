@@ -28,6 +28,12 @@ export declare const updateTaskTitlePayloadSchema: z.ZodObject<{
     taskID: z.ZodNumber;
     title: z.ZodString;
 }, z.core.$strict>;
+export declare const updateTaskStatusPayloadSchema: z.ZodObject<{
+    taskID: z.ZodNumber;
+    status: z.ZodString;
+    rejectionReason: z.ZodOptional<z.ZodString>;
+    rejectionNote: z.ZodOptional<z.ZodString>;
+}, z.core.$strict>;
 export declare const MAX_TASK_EFFORT_MINUTES = 1440;
 export declare const addTaskEffortPayloadSchema: z.ZodObject<{
     taskID: z.ZodNumber;
@@ -56,6 +62,7 @@ export declare const assignTaskPayloadSchema: z.ZodObject<{
 export type UploadTaskFilePayload = z.infer<typeof uploadTaskFilePayloadSchema>;
 export type UpdateTaskDescriptionPayload = z.infer<typeof updateTaskDescriptionPayloadSchema>;
 export type UpdateTaskTitlePayload = z.infer<typeof updateTaskTitlePayloadSchema>;
+export type UpdateTaskStatusPayload = z.infer<typeof updateTaskStatusPayloadSchema>;
 export type AddTaskEffortPayload = z.infer<typeof addTaskEffortPayloadSchema>;
 export type ListTaskEffortsPayload = z.infer<typeof listTaskEffortsPayloadSchema>;
 export type UpdateTaskEffortPayload = z.infer<typeof updateTaskEffortPayloadSchema>;
@@ -79,6 +86,7 @@ export declare function uploadTaskFile(client: LaviyaApiClient, logger: Logger, 
 export declare function resolveTaskFileIDs(client: LaviyaApiClient, logger: Logger, projectRoot: string, taskID: number, files: TaskFileList): Promise<number[]>;
 export declare function updateTaskDescription(client: LaviyaApiClient, logger: Logger, projectRoot: string, payload: UpdateTaskDescriptionPayload): Promise<unknown>;
 export declare function updateTaskTitle(client: LaviyaApiClient, logger: Logger, payload: UpdateTaskTitlePayload): Promise<unknown>;
+export declare function updateTaskStatus(client: LaviyaApiClient, logger: Logger, payload: UpdateTaskStatusPayload): Promise<unknown>;
 export declare function addTaskEffort(client: LaviyaApiClient, logger: Logger, payload: AddTaskEffortPayload): Promise<unknown>;
 export declare function listTaskEfforts(client: LaviyaApiClient, payload: ListTaskEffortsPayload): Promise<unknown>;
 export declare function updateTaskEffort(client: LaviyaApiClient, logger: Logger, payload: UpdateTaskEffortPayload): Promise<unknown>;

@@ -300,6 +300,7 @@ MCP tools exposed:
 - `laviya_upload_task_file`
 - `laviya_update_task_description`
 - `laviya_update_task_title`
+- `laviya_update_task_status`
 - `laviya_add_task_effort`
 - `laviya_list_task_efforts`
 - `laviya_update_task_effort`
@@ -396,9 +397,14 @@ Tool contracts:
   - Input: `{ payload: { taskID, text?, mode?: "append" | "replace", filePaths?, fileIDs? } }`
   - Behavior: uploads `filePaths` with UploadTaskFile, then `POST /api/ai/UpdateTaskDescription`. Plain `text` (escaped) and the files (images inline, other files as links) are appended to the description, or replace it with `mode: "replace"`. Records a description-changed history row.
 - `laviya_update_task_title`
+- `laviya_update_task_status`
   - Input: `{ payload: { taskID, title } }` (trimmed, 1-255 characters)
   - Behavior: `POST /api/ai/UpdateTaskTitle`. Replaces the title and records a title-changed history row (none when the title is the same). Retried like other idempotent calls.
   - Output: `{ taskID, customTaskID, title, previousTitle }`.
+- `laviya_update_task_status`
+  - Input: `{ payload: { taskID, status, rejectionReason?, rejectionNote? } }` (`status` = status name of the task's project, case and spaces ignored)
+  - Behavior: `POST /api/ai/UpdateTaskStatus`. Moves the task like the Laviya status select (history, notification, automation rules, effort-required statuses). Records no effort and opens no work session; use `laviya_start_task_work` / `laviya_complete_task_work` for measured implementation work. An unknown name fails with the project's status names; a rejected-type status needs `rejectionReason` (one of the tenant's rejection reasons; a failed call lists them) and `rejectionNote`. Moving to the current status changes nothing (`changed: false`), so it is retried like other idempotent calls.
+  - Output: `{ taskID, customTaskID, status: { id, name }, previousStatus: { id, name }, changed }`.
 - `laviya_add_task_effort`
   - Input: `{ payload: { taskID, minutes, description, effortDate? } }` (`minutes` 1-1440, `description` 10-2000 characters, `effortDate` YYYY-MM-DD UTC, default today, not in the future)
   - Behavior: `POST /api/ai/AddTaskEffort`. Records AI effort of the api key owner for work no `laviya_start_task_work` session measured (e.g. the task was created after the work). Never retried: each call adds an entry.

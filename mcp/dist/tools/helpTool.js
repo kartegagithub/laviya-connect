@@ -102,6 +102,20 @@ const toolHelpCatalog = [
         }
     },
     {
+        name: "laviya_update_task_status",
+        purpose: "Move a task to another status of its project, like changing the status in Laviya (e.g. Done or Rejected after testing).",
+        notes: [
+            "Use it when the user asks to change a task's status, e.g. a tester moving a task to Done or Rejected after testing. It records no effort and starts no work session.",
+            "For your own implementation work keep using laviya_start_task_work / laviya_complete_task_work: they measure the AI working time and move the status themselves.",
+            "status is the status name, case and spaces ignored; an unknown name fails with the project's status names. A rejected status also needs rejectionReason (a failed call lists the reasons) and rejectionNote.",
+            "Statuses that require effort fail until the task has an effort entry. Moving to the current status changes nothing (changed: false)."
+        ],
+        example: {
+            name: "laviya_update_task_status",
+            arguments: { payload: { taskID: 123, status: "Rejected", rejectionReason: "Does not work", rejectionNote: "Login button does nothing on Safari." } }
+        }
+    },
+    {
         name: "laviya_assign_task",
         purpose: "Assign a task to yourself or, with PM permission, to other tenant members.",
         notes: [

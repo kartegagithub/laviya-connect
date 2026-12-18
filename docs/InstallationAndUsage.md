@@ -379,6 +379,7 @@ Check: start a new Claude Code session and run `/skills`; `laviya-orchestrator`,
 - `laviya_list_tags`
 - `laviya_update_task_tags`
 - `laviya_update_task_title`
+- `laviya_update_task_status`
 - `laviya_add_task_effort`
 - `laviya_list_task_efforts`
 - `laviya_update_task_effort`

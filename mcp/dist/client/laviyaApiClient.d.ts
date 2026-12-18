@@ -60,6 +60,12 @@ export declare class LaviyaApiClient {
         taskID: number;
         title: string;
     }): Promise<unknown>;
+    updateTaskStatus(payload: {
+        taskID: number;
+        status: string;
+        rejectionReason?: string;
+        rejectionNote?: string;
+    }): Promise<unknown>;
     addTaskEffort(payload: {
         taskID: number;
         minutes: number;

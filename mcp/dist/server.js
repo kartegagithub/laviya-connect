@@ -22,6 +22,7 @@ import { registerUploadTaskFileTool } from "./tools/uploadTaskFileTool.js";
 import { registerGetTaskTool } from "./tools/getTaskTool.js";
 import { registerUpdateTaskDescriptionTool } from "./tools/updateTaskDescriptionTool.js";
 import { registerUpdateTaskTitleTool } from "./tools/updateTaskTitleTool.js";
+import { registerUpdateTaskStatusTool } from "./tools/updateTaskStatusTool.js";
 import { registerAddTaskEffortTool } from "./tools/addTaskEffortTool.js";
 import { registerTaskEffortCorrectionTools } from "./tools/taskEffortCorrectionTools.js";
 import { registerAssignTaskTool } from "./tools/assignTaskTool.js";
@@ -150,6 +151,11 @@ export async function createRuntimeServer(options = {}) {
         server,
         client,
         logger: logger.child({ tool: "laviya_update_task_title" })
+    });
+    registerUpdateTaskStatusTool({
+        server,
+        client,
+        logger: logger.child({ tool: "laviya_update_task_status" })
     });
     registerAddTaskEffortTool({
         server,
